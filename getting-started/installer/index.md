@@ -1,0 +1,70 @@
+# OpenCreator Installer
+
+The OpenCreator Installer is a touchscreen app that runs on the Creator 5's own screen. It walks you through installing OpenCreator CFW from a USB drive: on the printer itself, or tunneled to a Raspberry Pi / SBC. It backs everything up first, so you can go back. It is also a recovery tool: the same app restores a backup, changes your setup, frees storage and rolls the printer back to stock. Its source is the `opencreator-installer` repository.
+
+How it works inside (the backend script, payload steps and Entware repairs) is in [Firmware, installer and updates](<https://opencreatorcfw.github.io/reference/architecture/firmware-and-updates/index.md#the-installer>). This section is the user's view.
+
+| Page | What it covers |
+| --- | --- |
+| [Installing step by step](<https://opencreatorcfw.github.io/getting-started/installer/walkthrough/index.md>) | Every page of the installer, with screenshots, and the start pages for updates, an installed printer and no internet |
+| [What gets installed](<https://opencreatorcfw.github.io/getting-started/installer/what-gets-installed/index.md>) | Each install step in SoC and tunneled mode, the touchscreen choice and Entware repairs |
+| [Restore, rollback and clean-up](<https://opencreatorcfw.github.io/getting-started/installer/restore-and-rollback/index.md>) | Restoring a backup, the quick and full rollback to stock, and freeing storage |
+| [Tools](<https://opencreatorcfw.github.io/getting-started/installer/tools/index.md>) | System information, the serial number, the printer model and Clean up storage |
+| [Root login and SSH](<https://opencreatorcfw.github.io/getting-started/installer/root-login/index.md>) | The `opencreator` root login, changing its password, and the SSH login banner |
+| [Safety features](<https://opencreatorcfw.github.io/getting-started/installer/safety/index.md>) | The model and kernel checks, the backup, and what keeps the printer bootable |
+| [Installer messages](<https://opencreatorcfw.github.io/getting-started/installer/messages/index.md>) | Every warning and error the installer shows, and what to do about it |
+
+## Download
+
+The installer is part of each [OpenCreator release](<https://github.com/FlashForge-C5-Modding-Group/OpenCreator/releases/latest>); use the latest one. Extract the zip to the root of a FAT32 USB drive, then follow [Steps to install OpenCreator](<https://opencreatorcfw.github.io/getting-started/installation-and-safety/index.md#steps-to-install-opencreator>).
+
+The drive then holds:
+
+```
+runFirmwareExe.sh            # run by the stock app_startup.sh at boot
+opencreator/
+  opencreator-installer      # the app
+  install.sh                 # the backend that does the work
+  payload/                   # the install steps, MCU and camera firmware
+  backups/                   # backups and opencreator-installer.log
+```
+
+At boot, FlashForge's `app_startup.sh` runs `runFirmwareExe.sh` from a USB drive, as it would for a FlashForge update. That starts the installer instead of the normal boot. Unplug the drive afterwards, or the installer starts again at the next boot.
+
+## What you need
+
+- [x] A Creator 5 or Creator 5 Pro on any [supported FlashForge firmware](<https://opencreatorcfw.github.io/getting-started/installation-and-safety/index.md#supported-flashforge-firmware>)
+- [x] A USB drive that meets the [requirements](<https://opencreatorcfw.github.io/getting-started/installation-and-safety/index.md#requirements-for-usb>)
+- [x] Internet on the printer (Entware, Kalico, Moonraker and the web UIs are downloaded during install)
+- [x] For tunnel mode: an SBC with USB gadget mode, see [OpenCreator for SBC](<https://opencreatorcfw.github.io/cfw/rpi-klipper/index.md>)
+- [x] At least 200MB on the prog partition, and 2 GB free on `/usr/data` for a new install
+
+## How it goes
+
+```
+flowchart TD
+  W[Welcome: Get started] --> A[Check printer model<br/>and kernel package]
+  A --> B{Supported?}
+  B -->|no| S[Stop: nothing is changed]
+  B -->|yes| N{Online?}
+  N -->|no| O[Pick a Wi-Fi network]
+  O --> A
+  N -->|yes| E{Where should<br/>Klipper run?}
+  E -->|On printer SoC| F[Choose Fluidd or Mainsail]
+  E -->|Tunneled| T[Read the tunneled-mode warning]
+  F --> G[Touchscreen: HappyScreen,<br/>GrumpyScreen, HelixScreen or No]
+  T --> G
+  G --> H[Ready to install:<br/>summary]
+  H --> I[Back up, then install]
+  I --> J[Reboot]
+```
+
+The installer first checks the printer model and FlashForge kernel package and stops without changing anything if either isn't supported. Without internet it lets you join a Wi-Fi network. You then choose where Klipper runs, the web UI and the touchscreen, confirm the summary, and it backs up and installs. Each page is described in [Installing step by step](<https://opencreatorcfw.github.io/getting-started/installer/walkthrough/index.md>).
+
+On a printer that already has OpenCreator, the installer opens on a different start page: **Update available** for an older version, or **OpenCreator is up to date** with *Update Configs* and *Restore or rollback*. See [Other start pages](<https://opencreatorcfw.github.io/getting-started/installer/walkthrough/index.md#other-start-pages>).
+
+> [!CAUTION]
+>
+> **Power**
+>
+> Do not power off the printer while the installer is running, especially during MCU flashing. A power loss there can leave the printer needing firmware recovery.

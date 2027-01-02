@@ -1,0 +1,111 @@
+# Is OpenCreator CFW for you?
+
+OpenCreator CFW replaces FlashForge's software on the Creator 5 and Creator 5 Pro with Kalico, Moonraker and a web UI. It's in public beta, so it suits some people more than others.
+
+## You'll like CFW if you
+
+- **Want faster toolchanges**
+
+  ---
+
+  Up to 2x faster: about 6 seconds on stock, as little as 3 seconds on CFW.
+- **Want a full web UI**
+
+  ---
+
+  Fluidd or Mainsail with Moonraker, straight from the mainstream projects. You don't need the touchscreen at all.
+- **Like to tune and tinker**
+
+  ---
+
+  Kalico with MPC, corrected PID, input shaper graphs on the printer, per-tool Z offsets, toggles for purge, bed soak and more. See [CFW Features](<https://opencreatorcfw.github.io/cfw/cfwfeatures/index.md>).
+- **Use OrcaSlicer**
+
+  ---
+
+  Print over the Moonraker agent, with material and colour synced from every tool like an AMS.
+- **Want FlashForge's services gone**
+
+  ---
+
+  OpenCreator replaces FlashForge's firmware program with its own launcher, so FlashForge's printer software, cloud included, doesn't run at all. See [Boot and services](<https://opencreatorcfw.github.io/reference/architecture/boot-and-services/index.md>).
+- **Want to run a Raspberry Pi as host**
+
+  ---
+
+  Move Klipper onto an SBC for more power and cameras. See [OpenCreator for SBC](<https://opencreatorcfw.github.io/cfw/rpi-klipper/index.md>).
+- **Want better prints and camera quality**
+
+  ---
+
+  With features like better [VFA compensation](<https://opencreatorcfw.github.io/reference/vfa-compensation/index.md>) you can get cleaner prints, and with camera tweaks, you can have the best looking camera.
+- **Want a quieter printer**
+
+  ---
+
+  We adaptively scale fan noise to what your temperature actually is, making it quiet when it's cold, and loud when its hot. We also tune the motors in real time to give the best noise and performance.
+- **Want AI detection**
+
+  ---
+
+  [Creator 5 AI](<https://github.com/FlashForge-C5-Modding-Group/c5-ai>), our own AI model, watches your prints for failures. It runs on the Creator 5's X2600 RISC-V core as a plugin, with zero performance overhead.
+- **Want an ever growing plugin list**
+
+  ---
+
+  [With a small command or two, you can download addons instantly compatible and available for your printer.](<https://opencreatorcfw.github.io/reference/plugins/index.md>)
+- **Want a printer that's hard to brick**
+
+  ---
+
+  On stock, a broken startup script means opening the printer to recover it. CFW boots even then, and a recovery script on a USB stick fixes it from outside. See [Early boot and recovery stick](<https://opencreatorcfw.github.io/reference/early-boot/index.md>).
+- **Want to try it out with no questions asked**
+
+  ---
+
+  Rolling back takes a couple of buttons in the installer. *Full rollback* puts back FlashForge's firmware program, Klipper, boot logo and MCU firmware; *Restore backup* puts back the copies made before you installed. See [Uninstalling OpenCreator](<https://opencreatorcfw.github.io/getting-started/installation-and-safety/going-back-to-stock/index.md>).
+- **Want a firmware that updates according to user suggestions**
+
+  ---
+
+  Have a problem or want to add something, let us know! We're here to improve your printer according to your needs.
+- **Want what's coming next**
+
+  ---
+
+  More is on the way, including more accurate pressure advance tuned to your filament, and better stall and skipped step detection on X, Y and Z (an early, off-by-default [motion guard](<https://opencreatorcfw.github.io/reference/printer-features/sensors-and-safety/index.md#motion-guard>) is already in), to even better VFA testing and compensation.
+
+## CFW may not be for you yet if you
+
+- **Use FlashForge's app, cloud or FlashStudio.** These stop working, because FlashForge's printer software no longer runs. Use Fluidd or Mainsail, and OrcaSlicer with the [OpenCreator slicer setup](<https://opencreatorcfw.github.io/getting-started/slicer-config/index.md>).
+- **Care about your warranty.** Installing mods may void it. You can clean up any traces but they still may figure it out.
+- **Want official support.** You can't ask FlashForge for software support if you're on custom firmware.
+- **Have zero prior experience with 3D printing.** You're expected to have at least a basic understanding of Klipper. We can help, but we aren't perfect.
+- **Don't read any English.** The touchscreen speaks 13 languages, and Fluidd and Mainsail have translations of their own, but these docs are in English.
+- **Can't give the printer internet during the install.** Entware, Kalico, Moonraker and the web UIs are downloaded while installing.
+- **Have little free storage.** A new install needs 2 GB free on `/usr/data`. The installer's [Clean up storage](<https://opencreatorcfw.github.io/getting-started/installer/restore-and-rollback/index.md#clean-up-storage>) can free space, but deletes print files, videos and logs.
+
+## What changes compared to stock
+
+|  | On OpenCreator CFW |
+| --- | --- |
+| Firmware on the printer | OpenCreator's launcher replaces FlashForge's `firmwareExe` and starts Kalico, Moonraker and nginx |
+| MCU boards | OpenCreator's firmware, flashed by the installer and kept current by updates |
+| Web interface | Fluidd or Mainsail |
+| Touchscreen | HappyScreen, GrumpyScreen, HelixScreen or none, instead of FlashForge's UI |
+| Slicer | OrcaSlicer over Moonraker, see [Slicer Configuration](<https://opencreatorcfw.github.io/getting-started/slicer-config/index.md>) |
+| Updates | The web UI's update manager, and new installer releases |
+| Root login | A root login over SSH and SFTP, see [Root login](<https://opencreatorcfw.github.io/getting-started/installer/root-login/index.md>) |
+| Add-ons | [Plugins](<https://opencreatorcfw.github.io/reference/plugins/index.md>) with `oc-plugin` |
+
+FlashForge's current firmware stays on the printer. Only the launcher is swapped, and the stock one is kept, which is why going back is quick. More on the differences is in [The difference with OpenCreator](<https://opencreatorcfw.github.io/cfw/different/index.md>).
+
+## Things to know first
+
+- You have a FAT32 USB drive for the installer and its backup.
+- You're happy to leave the printer powered on for the install, which often takes 30 minutes or more.
+- You can use SSH, or are willing to learn. Some steps, such as changing the root password or linking an SBC with the printer, are done over SSH.
+
+## Not sure?
+
+[OpenCreator Legacy](<https://opencreatorcfw.github.io/legacy/index.md>) keeps the mostly stock FlashForge experience, with creature comforts like better camera views. If CFW sounds right, head to [Getting started](<https://opencreatorcfw.github.io/getting-started/index.md>), and ask in the [Discord](<https://discord.gg/RsdkqDtfww>) if you have questions.

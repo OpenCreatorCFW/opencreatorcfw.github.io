@@ -1,0 +1,955 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,700;112,800&display=swap");
+
+/* The four tools, T0 to T3: the bar under every page title and the card tops */
+:root {
+  --oc-graphite: #1a2130;
+  --oc-graphite-2: #243046;
+  --oc-orange: #ff5722;
+  --oc-t0: #ff5722;
+  --oc-t1: #f2b01e;
+  --oc-t2: #22a699;
+  --oc-t3: #6c7bff;
+  --oc-tools: linear-gradient(90deg,
+    var(--oc-t0) 0 25%, var(--oc-t1) 25% 50%,
+    var(--oc-t2) 50% 75%, var(--oc-t3) 75% 100%);
+  --oc-display: "Archivo", var(--md-text-font-family, sans-serif);
+
+  --oc-ok: #23874a;
+  --oc-test: #b86e00;
+  --oc-partial: #2a6fbd;
+  --oc-bad: #c83a3a;
+  --oc-plan: #6b7280;
+}
+
+/* Palette: graphite header in both schemes, orange for links and actions */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--oc-graphite);
+  --md-primary-fg-color--light: var(--oc-graphite-2);
+  --md-primary-fg-color--dark: #121826;
+  --md-primary-bg-color: #f4f5f7;
+  --md-primary-bg-color--light: rgba(244, 245, 247, 0.7);
+}
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #e64a19;
+  --md-accent-fg-color--transparent: rgba(255, 87, 34, 0.1);
+}
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f6f7f9;
+  --md-default-fg-color: rgba(26, 33, 48, 0.9);
+  --md-typeset-a-color: #d84315;
+  --md-code-bg-color: #eceef2;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 222;
+  --md-default-bg-color: #141a26;
+  --md-code-bg-color: #1c2433;
+  --md-typeset-a-color: #ff8a5c;
+  --md-accent-fg-color: #ff8a5c;
+}
+
+/* Graphite header in dark mode; white with dark text in light mode */
+.md-header,
+.md-tabs {
+  background-color: var(--oc-graphite);
+  color: #f4f5f7;
+}
+[data-md-color-scheme="default"] .md-header,
+[data-md-color-scheme="default"] .md-tabs {
+  background-color: #fff;
+  color: var(--oc-graphite);
+  box-shadow: 0 1px 0 rgba(26, 33, 48, 0.08);
+}
+/* The logo is off-white for a dark header */
+[data-md-color-scheme="default"] .md-header .md-logo img {
+  filter: brightness(0);
+  opacity: 0.87;
+}
+.md-header__title,
+.md-header__topic {
+  font-family: var(--oc-display);
+  font-weight: 700;
+}
+/* The search field reads as part of the dark header */
+@media screen and (min-width: 45em) {
+  [data-md-color-scheme="slate"] .md-header .md-search__button,
+  [data-md-color-scheme="slate"] .md-header .md-search__button:hover,
+  [data-md-color-scheme="slate"] .md-header .md-search__button:focus {
+    color: #c9cfd9;
+    background-color: rgba(255, 255, 255, 0.09);
+  }
+  [data-md-color-scheme="slate"] .md-header .md-search__button:hover,
+  [data-md-color-scheme="slate"] .md-header .md-search__button:focus {
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+  [data-md-color-scheme="slate"] .md-header .md-search__button::before {
+    background-color: #c9cfd9;
+  }
+  [data-md-color-scheme="slate"] .md-header .md-search__button::after {
+    color: #c9cfd9;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Headings */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--oc-display);
+  color: var(--md-default-fg-color);
+  letter-spacing: -0.01em;
+}
+.md-typeset h1 {
+  font-weight: 800;
+  font-size: 2.1em;
+  line-height: 1.15;
+  margin-bottom: 1.2em;
+  padding-bottom: 0.75rem;
+  background: var(--oc-tools) left bottom / 4.8rem 0.28rem no-repeat;
+}
+[data-md-color-scheme="slate"] .md-typeset :is(h1, h2, h3) {
+  color: #e9ecf1;
+}
+.md-typeset h2 {
+  font-weight: 700;
+  font-size: 1.4em;
+  margin-top: 2.2em;
+}
+.md-typeset h3 {
+  font-weight: 600;
+  font-size: 1.12em;
+}
+
+/* Body copy: a comfortable measure on wide screens */
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+.md-content__inner > p,
+.md-content__inner > ul,
+.md-content__inner > ol {
+  max-width: 44rem;
+}
+
+/* Navigation: the current page is marked with the brand orange */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--md-typeset-a-color);
+  font-weight: 600;
+}
+
+/* Buttons */
+.md-typeset .md-button {
+  border-radius: 0.3rem;
+  font-weight: 600;
+}
+.md-typeset .md-button--primary {
+  background-color: var(--oc-orange);
+  border-color: var(--oc-orange);
+  color: #fff;
+}
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background-color: #e64a19;
+  border-color: #e64a19;
+  color: #fff;
+}
+.md-typeset .md-button:focus-visible,
+.md-typeset a:focus-visible {
+  outline: 2px solid var(--oc-t1);
+  outline-offset: 2px;
+}
+
+/* ---- Home page (docs/index.md) ---- */
+/* The edit button would float beside the hero and narrow it */
+.md-content__inner:has(.oc-landing) > .md-content__button {
+  display: none;
+}
+.md-typeset .oc-landing-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 2rem;
+  padding: 2.6rem 2.4rem 2.4rem;
+  border-radius: 0.8rem;
+  background: var(--oc-graphite);
+  color: #dfe3ea;
+}
+/* Light mode: the brand orange */
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero {
+  background: linear-gradient(135deg, #ff5722 0%, #ff8a3d 100%);
+  color: #fff;
+}
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero p {
+  color: rgba(255, 255, 255, 0.97);
+}
+/* Body text inside the hero sits on a saturated gradient; keep it white for
+   contrast instead of the dark-mode gray. */
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero p:not(.oc-lede) {
+  color: rgba(255, 255, 255, 0.97);
+}
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero .md-button--primary,
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero .md-button--primary:hover,
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero .md-button--primary:focus {
+  background: #fff;
+  border-color: #fff;
+  color: #e64a19;
+}
+[data-md-color-scheme="default"] .md-typeset .oc-landing-hero .md-button {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+[data-md-color-scheme="slate"] .md-typeset .oc-landing-hero {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255, 87, 34, 0.3), transparent 42%),
+    radial-gradient(circle at 4% 100%, rgba(108, 123, 255, 0.2), transparent 45%),
+    #1d2638;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* The four tools again, along its lower edge; one of them is light mode's orange */
+[data-md-color-scheme="slate"] .md-typeset .oc-landing-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.25rem;
+  background: var(--oc-tools);
+}
+/* The printer's screen: beside the text where there is room, else below it */
+.oc-landing {
+  container-type: inline-size;
+}
+.md-typeset .oc-landing-hero > p:has(.oc-landing-screen) {
+  max-width: 28rem;
+  margin: 1.8rem 0 0;
+}
+.md-typeset img.oc-landing-screen {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 0.45rem solid #0b0e14;
+  border-radius: 0.8rem;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1.2rem 2.4rem rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+.md-typeset a:hover > img.oc-landing-screen {
+  transform: translateY(-3px);
+}
+@container (min-width: 40rem) {
+  .md-typeset .oc-landing-hero:has(.oc-landing-screen) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+  .md-typeset .oc-landing-hero > p:has(.oc-landing-screen) {
+    grid-area: 1 / 2 / span 6;
+    align-self: center;
+    margin: 0;
+  }
+  /* margins in a grid add up */
+  .md-typeset .oc-landing-hero:has(.oc-landing-screen) p.oc-lede {
+    margin-bottom: 0;
+    font-size: 1rem;
+  }
+  .md-typeset .oc-landing-hero:has(.oc-landing-screen) > p:not(.oc-lede) {
+    margin-bottom: 0;
+  }
+}
+.md-typeset .oc-landing-hero > p {
+  max-width: 34rem;
+}
+.md-typeset .oc-landing-hero img.oc-landing-mark {
+  display: block;
+  width: 5.5rem;
+  margin-bottom: 1.2rem;
+}
+.md-typeset .oc-landing-hero h1 {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0;
+  font-size: 3.1rem;
+  line-height: 1;
+  color: #fff;
+  background: none;
+}
+.md-typeset .oc-landing-hero .headerlink {
+  display: none;
+}
+.md-typeset .oc-landing-hero p {
+  color: #b9c0cc;
+}
+.md-typeset .oc-landing-hero p.oc-lede {
+  margin: 0 0 0.8rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #fff;
+}
+.md-typeset .oc-landing-hero .md-button {
+  margin: 0.6rem 0.4rem 0 0;
+  color: #fff;
+  background: transparent;
+  border: 0.05rem solid rgba(255, 255, 255, 0.4);
+}
+.md-typeset .oc-landing-hero .md-button:hover,
+.md-typeset .oc-landing-hero .md-button:focus {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.md-typeset .oc-landing-hero .md-button--primary,
+.md-typeset .oc-landing-hero .md-button--primary:hover,
+.md-typeset .oc-landing-hero .md-button--primary:focus {
+  background: var(--oc-orange);
+  border-color: var(--oc-orange);
+}
+
+.md-typeset .oc-landing h2 {
+  margin-top: 2.4rem;
+}
+
+/* Feature cards: top and icon in the next tool's colour, lifting on hover */
+.md-typeset .grid {
+  grid-gap: 0.8rem;
+}
+.md-typeset .grid.cards > ul > li {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-top: 0.2rem solid var(--card, var(--oc-t0));
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.035); /* the snow shows through */
+  box-shadow: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li {
+  background: rgba(255, 255, 255, 0.75);
+}
+.md-typeset .grid.cards > ul > li:nth-child(4n + 2) { --card: var(--oc-t1); }
+.md-typeset .grid.cards > ul > li:nth-child(4n + 3) { --card: var(--oc-t2); }
+.md-typeset .grid.cards > ul > li:nth-child(4n + 4) { --card: var(--oc-t3); }
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: color-mix(in srgb, var(--card, var(--oc-t0)) 65%, transparent);
+  border-top-color: var(--card, var(--oc-t0));
+  box-shadow: var(--md-shadow-z2);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .grid.cards > ul > li:hover,
+  .md-typeset a:hover > img.oc-landing-screen { transform: none; }
+}
+.md-typeset .grid.cards > ul > li > hr {
+  display: none;
+}
+.md-typeset .grid.cards > ul > li > p:first-child {
+  font-family: var(--oc-display);
+  font-size: 0.95em;
+}
+.md-typeset .grid.cards > ul > li > p:first-child a {
+  text-decoration: none;
+}
+.md-typeset .grid.cards > ul > li > p:first-child .twemoji {
+  box-sizing: content-box;
+  vertical-align: middle;
+  margin-right: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 0.4rem;
+  font-size: 1.3em;
+  color: var(--card, var(--oc-t0));
+  background: color-mix(in srgb, var(--card, var(--oc-t0)) 16%, transparent);
+}
+@media screen and (min-width: 60em) {
+  .md-typeset .grid.cards.oc-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .oc-landing-hero { padding: 1.8rem 1.3rem 1.6rem; }
+  .md-typeset .oc-landing-hero h1 { font-size: min(2rem, 11cqi); }
+  .md-typeset .oc-landing-hero p.oc-lede { font-size: 1rem; }
+  .md-typeset .oc-landing-hero img.oc-landing-mark { width: 4.2rem; }
+}
+
+/* ---- Home page: hero from edge to edge, the facts and the tiles ---- */
+.oc-home {
+  --bleed: calc(50vw - 50%);
+  margin-top: -2.6rem; /* up to the header */
+}
+/* 50vw counts the scrollbar too */
+.md-main:has(.oc-home) {
+  overflow-x: clip;
+}
+.md-typeset .oc-home > .oc-landing-hero {
+  margin: 0 calc(-1 * var(--bleed)) 3rem;
+  padding: 3.4rem var(--bleed) 3.6rem;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Its background is behind the snow (z-index -1), so that it falls through here too */
+[data-md-color-scheme] .md-typeset .oc-home > .oc-landing-hero {
+  background: none;
+}
+.oc-home > .oc-landing-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(135deg, #ff5722 0%, #ff8a3d 100%);
+}
+[data-md-color-scheme="slate"] .oc-home > .oc-landing-hero::before {
+  background:
+    radial-gradient(ellipse at 82% 30%, rgba(255, 87, 34, 0.55), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(108, 123, 255, 0.32), transparent 50%),
+    #161d2c;
+}
+.md-typeset .oc-home h1 {
+  margin: 1rem 0 1.2rem;
+  font-size: clamp(2.3rem, 7.4cqi, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.oc-nowrap {
+  white-space: nowrap;
+}
+.md-typeset .oc-home .oc-landing-hero .oc-landing-mark {
+  width: 4.2rem;
+}
+.md-typeset .oc-home .oc-pill {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+.md-typeset .oc-home .oc-pill:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.md-typeset .oc-home .oc-landing-hero .md-button {
+  padding: 0.7em 1.8em;
+  font-size: 0.85rem;
+}
+.md-typeset .oc-home > h2 {
+  font-size: clamp(1.4rem, 3.6cqi, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Tiles: one with a picture is two wide */
+.md-typeset .oc-tiles img.oc-tile-shot {
+  display: block;
+  width: 100%;
+  border: 0.3rem solid #0b0e14;
+  border-radius: 0.6rem;
+}
+@container (min-width: 36rem) {
+  .md-typeset .oc-tiles {
+    grid-auto-flow: dense;
+  }
+  .md-typeset .oc-tiles > ul > li:has(.oc-tile-shot) {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 1.4rem;
+  }
+  .md-typeset .oc-tiles > ul > li > p:has(.oc-tile-shot) {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* In two columns the last tile would be alone in its row */
+@media screen and (max-width: 59.99em) {
+  .md-typeset .oc-tiles > ul > li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A lane is six seconds long, and both bars grow at the speed of a clock, once.
+   javascripts/race.js starts them; without it they are at the finish. */
+.oc-race {
+  display: block;
+}
+.oc-race-lane {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: end;
+  margin-top: 0.6rem;
+}
+.oc-race-track {
+  grid-column: 1 / -1;
+  height: 0.8rem;
+  border-radius: 0.4rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+.oc-race-track i {
+  display: block;
+  height: 100%;
+  border-radius: 0.4rem;
+  background: var(--oc-plan);
+  transform-origin: left;
+}
+.oc-race-ours .oc-race-track i {
+  width: 50%;
+  background: linear-gradient(90deg, #ff5722, #ff8a3d);
+}
+.oc-race.ready .oc-race-track i {
+  transform: scaleX(0);
+}
+.oc-race.go .oc-race-track i {
+  transform: none;
+  transition: transform 6s linear;
+}
+.oc-race.go .oc-race-ours .oc-race-track i {
+  transition-duration: 3s;
+}
+.oc-race-lane strong {
+  font-family: var(--oc-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.oc-race-ours strong {
+  color: var(--oc-orange);
+}
+
+.oc-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+  margin: 2.6rem 0;
+}
+.oc-facts > div {
+  padding-top: 0.8rem;
+  border-top: 0.25rem solid var(--oc-t0);
+}
+.oc-facts > div:nth-child(2) { border-color: var(--oc-t1); }
+.oc-facts > div:nth-child(3) { border-color: var(--oc-t2); }
+.oc-facts > div:nth-child(4) { border-color: var(--oc-t3); }
+.oc-facts strong {
+  display: block;
+  font-family: var(--oc-display);
+  font-size: clamp(1.4rem, 4.3cqi, 2.3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+[data-md-color-scheme="slate"] :is(.oc-facts, .oc-race-lane:not(.oc-race-ours)) strong {
+  color: #e9ecf1;
+}
+@container (max-width: 40rem) {
+  .oc-facts { grid-template-columns: 1fr 1fr; }
+  .oc-facts strong { font-size: clamp(1.4rem, 7.4cqi, 2.3rem); }
+}
+
+/* ---- Tables ---- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  overflow: hidden;
+  font-size: 0.74rem;
+}
+.md-typeset table:not([class]) th {
+  background: var(--md-default-fg-color--lightest);
+  font-weight: 700;
+}
+.md-typeset table:not([class]) td:first-child {
+  min-width: 9rem;
+  font-weight: 600;
+}
+.md-typeset table:not([class]) tr:hover td {
+  background: var(--md-accent-fg-color--transparent);
+}
+
+/* Status badges: <span class="oc-status ok">Finished</span> */
+.md-typeset .oc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.05rem 0.55rem 0.05rem 0.45rem;
+  border-radius: 1rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--status, var(--oc-plan));
+  background: color-mix(in srgb, var(--status, var(--oc-plan)) 13%, transparent);
+}
+.md-typeset .oc-status::before {
+  content: "";
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.md-typeset .oc-status.ok { --status: var(--oc-ok); }
+.md-typeset .oc-status.test { --status: var(--oc-test); }
+.md-typeset .oc-status.partial { --status: var(--oc-partial); }
+.md-typeset .oc-status.bad { --status: var(--oc-bad); }
+[data-md-color-scheme="slate"] .md-typeset .oc-status {
+  color: color-mix(in srgb, var(--status, var(--oc-plan)) 55%, #fff);
+  background: color-mix(in srgb, var(--status, var(--oc-plan)) 24%, transparent);
+}
+
+/* Admonitions: flatter, matching the cards */
+.md-typeset .admonition,
+.md-typeset details {
+  border-width: 0 0 0 0.2rem;
+  border-radius: 0.3rem;
+  box-shadow: none;
+}
+
+/* Task lists */
+.md-typeset .task-list-item {
+  margin-bottom: 0.35rem;
+}
+.md-typeset .task-list-control [type="checkbox"]:checked + .task-list-indicator::before {
+  background-color: var(--oc-ok);
+}
+
+/* Mermaid diagrams */
+:root {
+  --md-mermaid-node-bg-color: var(--md-accent-fg-color--transparent);
+  --md-mermaid-node-fg-color: var(--md-default-fg-color);
+  --md-mermaid-edge-color: var(--md-default-fg-color--light);
+}
+.md-typeset .mermaid {
+  margin: 1.2rem 0;
+  text-align: center;
+}
+
+/* Content tabs */
+.md-typeset .tabbed-set {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.3rem;
+  padding: 0 0.8rem;
+}
+/* The theme makes the row of tabs as wide as the phone; here it has a box, and
+   more tabs than fit scroll inside it */
+.md-content__inner > .tabbed-set .tabbed-labels {
+  max-width: calc(100% + 1.6rem);
+}
+
+/* Home page photo row: three small thumbnails, full size on click. */
+.md-typeset .oc-shots p {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+.md-typeset .oc-shots img {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+.md-typeset .oc-shots img,
+.md-typeset img.oc-side-shot {
+  border-radius: 0.3rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .oc-shots p { grid-template-columns: 1fr; }
+}
+
+/* A tall screenshot beside the text it illustrates; full width on phones. */
+.md-typeset img.oc-side-shot {
+  float: right;
+  width: 15rem;
+  margin: 0 0 1rem 1.2rem;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset img.oc-side-shot { float: none; width: 100%; margin: 0 0 1rem; }
+}
+
+/* A screenshot inline with the text, at a readable size. */
+.md-typeset img.oc-shot {
+  max-width: min(100%, 32rem);
+  border-radius: 0.3rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* Inline videos */
+.md-typeset video.oc-video {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  margin: 1rem auto;
+  border-radius: 0.3rem;
+}
+
+/* ---- Polish refinements ---- */
+
+/* Softer, more readable body links: a subtle underline instead of color alone. */
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.15s;
+}
+.md-typeset a:hover,
+.md-typeset a:focus {
+  text-decoration-color: currentColor;
+}
+/* Don't underline buttons, nav, or the permalink anchors. */
+.md-typeset a.md-button,
+.md-typeset a.headerlink,
+.md-nav a,
+.md-header a,
+.md-footer a {
+  text-decoration: none;
+}
+
+/* Code blocks: slightly stronger contrast and rounded corners for readability. */
+.md-typeset pre,
+.md-typeset code {
+  border-radius: 0.3rem;
+}
+[data-md-color-scheme="default"] .md-typeset pre {
+  box-shadow: inset 0 0 0 1px rgba(26, 33, 48, 0.06);
+}
+
+/* Inline code: a faint tinted pill so it reads distinctly from prose. */
+.md-typeset :not(pre) > code {
+  padding: 0.05em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--md-code-bg-color);
+  font-size: 0.92em;
+}
+
+/* Sticky header gets a subtle elevation once you scroll. */
+.md-header {
+  transition: box-shadow 0.2s;
+}
+.md-header[data-md-state="shadow"],
+.md-header--shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Feature-card icons: vertically center with the card title. */
+.md-typeset .grid.cards > ul > li > p:first-child .middle {
+  vertical-align: middle;
+}
+
+/* Footer: quieter, with a touch more separation from content. */
+.md-footer {
+  margin-top: 2rem;
+}
+.md-footer-meta {
+  font-size: 0.66rem;
+}
+
+/* Selection colour matches the brand without hurting contrast. */
+::selection {
+  background: color-mix(in srgb, var(--oc-orange) 26%, transparent);
+}
+
+/* Print: drop the chrome and use full width. */
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-content__button { display: none !important; }
+  .md-content { max-width: none; }
+}
+
+/* javascripts/snow.js: behind text and photos */
+.snow,
+.snow-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* the flakes that land show through the footer */
+.md-footer:has(.snow-bank) {
+  background-color: transparent;
+}
+.md-footer-meta:has(.snow-bank) {
+  background-color: rgb(127 135 150 / 16%);
+}
+
+.snow-bank {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-top: -8px;
+  pointer-events: none;
+}
+
+@media print {
+  .snow,
+  .snow-bar,
+  .snow-bank {
+    display: none;
+  }
+}
+
+/* ACE connector drawings share their geometry and follow the page theme. */
+.ace-wiring {
+  --paper: var(--md-default-bg-color, white);
+  --recess: #9faab5;
+  --shell: #e4e8ec;
+  --adapter: #d0e9dc;
+  --anycubic: #f9e1c9;
+
+  container-type: inline-size;
+  margin: 1.5em auto;
+  max-width: 40rem;
+  text-align: center;
+  break-inside: avoid;
+}
+.ace-view {
+  font-size: .9em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.ace-wiring svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  text-anchor: middle;
+  font: 600 27px var(--md-text-font-family, sans-serif);
+}
+.ace-wiring g:not(.ace-outline) path, .ace-wiring circle, .ace-wiring g text {
+  stroke: var(--paper);
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  stroke-width: 5px;
+  fill: currentColor;
+}
+.ace-wiring g:not(.ace-outline) path {
+  stroke: currentColor;
+  stroke-width: 3px;
+}
+.ace-wiring g text {
+  stroke-width: 13px;
+  font-weight: 700;
+}
+.ace-wiring .ground { color: #00604d; }
+.ace-wiring .plus { color: #114f9f; }
+.ace-wiring .minus { color: #a03d12; }
+.ace-wiring .unused { color: #526170; }
+[data-md-color-scheme="slate"] .ace-wiring {
+  --shell: #434f62;
+  --adapter: #2c463f;
+  --anycubic: #533f32;
+  --recess: #080d15;
+}
+[data-md-color-scheme="slate"] .ace-wiring .ground { color: #70dbc5; }
+[data-md-color-scheme="slate"] .ace-wiring .plus { color: #89beff; }
+[data-md-color-scheme="slate"] .ace-wiring .minus { color: #ffac87; }
+[data-md-color-scheme="slate"] .ace-wiring .unused { color: #bac5d2; }
+
+.ace-wiring .ace-adapter {
+  --shell: var(--adapter);
+  --paper: color-mix(in srgb, var(--adapter) 30%, var(--md-default-bg-color, white));
+}
+.ace-wiring .ace-anycubic {
+  --shell: var(--anycubic);
+  --paper: color-mix(in srgb, var(--anycubic) 30%, var(--md-default-bg-color, white));
+}
+.ace-wiring .ace-outline {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  fill: none;
+}
+.ace-photos {
+  display: grid;
+  grid-template-columns: 6fr 16fr 9fr;
+  gap: .5rem;
+  align-items: center;
+}
+.ace-photos > p { margin: 0; }
+.ace-photos img { width: 100%; }
+.ace-overview {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+}
+/* Centre the cable within the white margins of the square product photo. */
+.ace-overview img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% center;
+  transform: scale(1.55);
+}
+
+.ace-wide {
+  overflow-x: auto;
+  padding-bottom: .25rem;
+}
+.ace-wide svg {
+  min-width: 580px;
+  font-size: 30px;
+}
+.ace-wide.ace-usb svg { min-width: 680px; }
+.ace-wide g:not(.ace-outline) path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ace-pins text {
+  font-size: 30px;
+  font-weight: 700;
+  fill: currentColor;
+  stroke: var(--paper);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+
+.ace-wiring .supply, .ace-extension .pair1 { color: #854099; }
+.ace-extension .pair2 { color: #00604d; }
+.ace-extension .pair3 { color: #114f9f; }
+.ace-extension .pair4 { color: #a03d12; }
+[data-md-color-scheme="slate"] .ace-wiring .supply,
+[data-md-color-scheme="slate"] .ace-extension .pair1 { color: #dfabf6; }
+[data-md-color-scheme="slate"] .ace-extension .pair2 { color: #70dbc5; }
+[data-md-color-scheme="slate"] .ace-extension .pair3 { color: #89beff; }
+[data-md-color-scheme="slate"] .ace-extension .pair4 { color: #ffac87; }
+.ace-extension text { font-size: 32px; font-weight: 700; }
+.ace-extension .pin, .ace-wiring .ace-pins text {
+  font-size: 28px;
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+/* Most links have a preview: no icon on each of them */
+.md-typeset a[data-preview]::after,
+.md-typeset a[data-preview]::before {
+  display: none;
+}
+
+/* Words with an explanation (includes/abbreviations.md): plain in headings and buttons */
+.md-typeset :is(h1, h2, h3, h4, h5, .md-button, .oc-landing-hero) abbr {
+  text-decoration: none;
+  border: 0;
+  cursor: inherit;
+}
+
+/* ... and their explanation on a few lines, or it would leave a small screen */
+.md-tooltip2[role="tooltip"] .md-tooltip2__inner {
+  width: max-content;
+  max-width: min(16rem, 90vw);
+  padding: .4rem .6rem;
+  font-size: .65rem;
+  color: #fff;
+  background: #323d55;
+  border-radius: .3rem;
+  white-space: normal;
+}
+
+/* The feature list on a phone: each feature under the other, so that nothing is off the side */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .oc-features :is(table, tbody, tr, td) { display: block; width: 100%; }
+  .md-typeset .oc-features table:not([class]) { border: 0; }
+  .md-typeset .oc-features thead { display: none; }
+  .md-typeset .oc-features tr { padding: 0.7rem 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+  .md-typeset .oc-features table:not([class]) td { padding: 0.1rem 0; border: 0; }
+  .md-typeset .oc-features td:first-child { font-size: 0.8rem; }
+}
